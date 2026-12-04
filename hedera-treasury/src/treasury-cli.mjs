@@ -1,23 +1,25 @@
 import { mkdir, readFile, rmdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { homedir } from "node:os";
+import { join, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { Writable } from "node:stream";
 import { parseArgs } from "node:util";
 import { digest, integer, NETWORK, policyFromJson, preview, TESTNET_SAUCE, verifyPrepared } from "./treasury-policy.mjs";
 import { createMarket } from "./hedera-mirror-client.mjs";
 
-const HELP = `OneCraft Treasury Guard (Hedera testnet)
+const help = (command, state) => `OneCraft Treasury Guard (Hedera testnet)
 
 Usage:
-  wallet hedera-treasury quote [--spend-units <integer>]
-  wallet hedera-treasury preview [--policy <file>] [--spend-units <integer>]
-  wallet hedera-treasury prepare [--policy <file>] [--spend-units <integer>]
-  wallet hedera-treasury execute <plan-id> [--policy <file>]
-  wallet hedera-treasury status <plan-id>
+  ${command} quote [--spend-units <integer>]
+  ${command} preview [--policy <file>] [--spend-units <integer>]
+  ${command} prepare [--policy <file>] [--spend-units <integer>]
+  ${command} execute <plan-id> [--policy <file>]
+  ${command} status <plan-id> [--live]
 
-The policy defaults to hedera-treasury/policy.json under OPENCLAW_HOME
-(typically ~/.openclaw). One SAUCE is 1000000 units. One HBAR is
-100000000 tinybars. Execution requires interactive approval and a testnet key.`;
+Default policy: ${join(state, "policy.json")}
+One SAUCE is 1000000 units. One HBAR is 100000000 tinybars.
+Execution requires interactive approval and a testnet key.
+Pass --live to read the submitted transaction's outcome from the Mirror Node.`;
 
 async function readJson(file) {
   return JSON.parse(await readFile(file, "utf8"));
@@ -97,13 +99,19 @@ async function execute({ state, files, policyPath, policy, market, planId, stder
   }
 }
 
-export async function runTreasuryCli(args, { home, market = createMarket(), stdout = process.stdout, stderr = process.stderr }) {
+export async function runTreasuryCli(args, {
+  stateDir = resolve(process.env.ONECRAFT_TREASURY_HOME || join(homedir(), ".onecraft", "hedera-treasury")),
+  commandName = "onecraft-treasury",
+  market = createMarket(),
+  stdout = process.stdout,
+  stderr = process.stderr,
+} = {}) {
   const print = value => new Promise(resolve => {
     stdout.write(typeof value === "string" ? value + "\n" : JSON.stringify(value, null, 2) + "\n", resolve);
   });
   try {
     if (!args.length || args.includes("--help") || args[0] === "help" || args.includes("-h")) {
-      await print(HELP);
+      await print(help(commandName, stateDir));
       return 0;
     }
     const [command, ...flags] = args;
@@ -113,6 +121,7 @@ export async function runTreasuryCli(args, { home, market = createMarket(), stdo
     const options = {};
     if (policyCommand) options.policy = { type: "string" };
     if (["quote", "preview", "prepare"].includes(command)) options["spend-units"] = { type: "string" };
+    if (command === "status") options.live = { type: "boolean" };
     const { positionals, values } = parseArgs({ args: flags, allowPositionals: requiresId, options });
     if (requiresId && (positionals.length !== 1 || !/^[0-9a-f]{64}$/.test(positionals[0]))) {
       throw new Error("Provide a valid prepared plan ID.");
@@ -131,7 +140,7 @@ export async function runTreasuryCli(args, { home, market = createMarket(), stdo
       return 0;
     }
 
-    const state = join(home, "hedera-treasury");
+    const state = stateDir;
     const plans = join(state, "plans");
     const [planId] = positionals;
     const files = {
@@ -141,10 +150,13 @@ export async function runTreasuryCli(args, { home, market = createMarket(), stdo
     };
     if (command === "status") {
       const record = await readOptionalJson(files.result) ?? await readOptionalJson(files.attempt);
-      if (record) await print(record);
-      else {
+      if (!record) {
         await readJson(files.plan);
         await print({ state: "prepared", plan_id: planId });
+      } else if (values.live && record.transaction_id && record.state !== "expired_before_submission") {
+        await print({ ...record, mirror: await market.transaction(record.transaction_id) });
+      } else {
+        await print(record);
       }
       return 0;
     }
@@ -169,7 +181,7 @@ export async function runTreasuryCli(args, { home, market = createMarket(), stdo
     return 0;
   } catch (error) {
     const message = error.code === "ENOENT"
-      ? "Treasury policy or plan file was not found. See hedera-treasury --help."
+      ? `Treasury policy or plan file was not found. See ${commandName} --help.`
       : error.message;
     await new Promise(resolve => stderr.write(message + "\n", resolve));
     return 1;

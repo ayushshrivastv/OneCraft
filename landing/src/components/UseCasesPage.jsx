@@ -3,7 +3,7 @@ import { FeatureList, PageContent, PageTitle } from './OneCraftPage'
 const USE_CASES = [
   {
     title: 'Keep HBAR available for fees',
-    description: 'Set a reserve target for a Hedera treasury account. Let your agent check the balance and report whether it needs a top-up.',
+    description: 'Set an HBAR reserve target. Treasury Guard checks the Hedera Mirror Node and reports whether the balance needs a top-up.',
   },
   {
     title: 'Prepare a bounded top-up',
@@ -18,8 +18,8 @@ const USE_CASES = [
 export function UseCasesPage() {
   return (
     <PageContent>
-      <PageTitle eyebrow="Use cases" title="Manage a Hedera treasury with your agent.">
-        Treasury Guard gives your agent the account context and swap terms you need to keep a Hedera treasury funded and traceable.
+      <PageTitle eyebrow="Use cases" title="Manage a Hedera treasury.">
+        Treasury Guard gives you the account balance, prepared trade terms, and consensus result in one terminal workflow.
       </PageTitle>
       <FeatureList items={USE_CASES} label="OneCraft treasury use cases" />
     </PageContent>

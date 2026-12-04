@@ -17,7 +17,7 @@ const home = await fetchPage('/', 'text/html')
 const homepage = await home.text()
 assert.match(homepage, /<title>OneCraft Wallet \| Hedera Treasury Guard<\/title>/)
 
-assert.match(homepage, /Treasury Guard helps agents monitor HBAR reserves and prepare SaucerSwap/)
+assert.match(homepage, /Treasury Guard monitors HBAR reserves and prepares SaucerSwap/)
 assert.doesNotMatch(homepage, /agentlayer|agent-layer/i)
 
 const markdown = await fetchPage('/', 'text/markdown')
@@ -27,6 +27,7 @@ assert.ok((await markdown.text()).includes(INSTALL_COMMAND), 'Homepage advertise
 const guide = await fetchPage('/how-to-use', 'text/html')
 const setup = await guide.text()
 assert.match(setup, /Set your HBAR reserve/)
-assert.match(setup, /hedera-treasury quote/)
+assert.match(setup, /treasury-guard\.mjs quote --spend-units 1000000/)
+assert.match(setup, /treasury-guard\.mjs status PLAN_ID --live/)
 assert.doesNotMatch(setup, /agentlayer|agent-layer/i)
 console.log(`Verified the OneCraft homepage, install command, and setup guide at ${origin}.`)

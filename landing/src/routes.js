@@ -45,8 +45,8 @@ export const ROUTES = {
   },
   'how-to-use': {
     path: '/how-to-use',
-    title: 'How to Use OneCraft | Connect Your Agent',
-    description: 'Install OneCraft with npx, configure your Hedera treasury policy, and prepare a SaucerSwap top-up.',
+    title: 'Set Up OneCraft | Hedera Treasury Guard',
+    description: 'Configure an HBAR reserve, review SaucerSwap top-ups, sign locally, and verify the result on Hedera.',
   },
   'for-investors': {
     path: '/for-investors',

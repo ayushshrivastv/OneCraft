@@ -7,7 +7,7 @@ export async function loadSdk() {
   } catch (error) {
     if (error.code !== "ERR_MODULE_NOT_FOUND") throw error;
     throw new Error(
-      "Hedera signing requires the opt-in SDK. In integrations/hedera/treasury-guard, run npm ci --ignore-scripts.",
+      "Hedera signing requires the Hiero SDK. In hedera-treasury, run npm ci --ignore-scripts.",
     );
   }
 }
@@ -110,6 +110,9 @@ async function submitAudit(sdk, client, account, plan, id, swapProof) {
       .addCustomFeeLimit(new sdk.CustomFeeLimit({ accountId: account, fees: [] }))
       .execute(client);
     const receipt = await response.getReceipt(client);
+    if (receipt.status.toString() !== "SUCCESS") {
+      return { state: "failed", status: receipt.status.toString(), ...topic };
+    }
     return { state: "confirmed", sequence: receipt.topicSequenceNumber.toString(), ...topic };
   } catch (error) {
     if (error instanceof sdk.ReceiptStatusError) {

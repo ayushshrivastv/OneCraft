@@ -42,12 +42,13 @@ INCLUDED_TOP_LEVEL_DIRS = [
     "wdk-evm-wallet",
 ]
 INCLUDED_COMPONENT_PATHS = [
-    "integrations/hedera/treasury-guard/README.md",
-    "integrations/hedera/treasury-guard/examples",
-    "integrations/hedera/treasury-guard/package.json",
-    "integrations/hedera/treasury-guard/package-lock.json",
-    "integrations/hedera/treasury-guard/skills",
-    "integrations/hedera/treasury-guard/src",
+    "hedera-treasury/README.md",
+    "hedera-treasury/bin",
+    "hedera-treasury/examples",
+    "hedera-treasury/package.json",
+    "hedera-treasury/package-lock.json",
+    "hedera-treasury/skills",
+    "hedera-treasury/src",
 ]
 EXCLUDED_EXACT_RELATIVE_PATHS = {
     ".openclaw/extensions-local",

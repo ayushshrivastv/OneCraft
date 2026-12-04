@@ -8,7 +8,14 @@ head: []
 
 OneCraft exposes a constrained wallet surface rather than raw wallet ownership.
 
-The current capability map is split across Solana, Bitcoin, EVM, and x402-paid request flows.
+OneCraft covers Hedera treasury operations, Solana, Bitcoin, EVM, and x402-paid requests.
+
+## Hedera
+
+[Treasury Guard](/wallet/hedera/) checks HBAR reserves, quotes and prepares
+SaucerSwap top-ups, and reconciles locally approved transactions through the
+Hedera Mirror Node. Confirmed swaps can also produce a Hedera Consensus Service
+receipt.
 
 ## Cross-wallet basics
 

@@ -39,7 +39,7 @@ export function OneCraftHome({ onInstallClick }) {
             <div>
               <p className="app-eyebrow">Hedera treasury for AI agents</p>
               <h1 id="app-title">OneCraft</h1>
-              <p>Treasury Guard helps agents monitor HBAR reserves and prepare SaucerSwap top-ups for your approval.</p>
+              <p>Treasury Guard monitors HBAR reserves and prepares SaucerSwap top-ups for local approval.</p>
             </div>
             <InstallButton className="pill-button" onClick={onInstallClick} />
           </div>
@@ -55,7 +55,7 @@ export function OneCraftHome({ onInstallClick }) {
         </aside>
 
         <section className="app-introduction" id="about" tabIndex={-1} aria-label="About OneCraft">
-          <p>Your agent checks Hedera balances, tracks your HBAR reserve, and prepares a top-up when the account runs low. You set the policy and approve each swap on your own machine.</p>
+          <p>Treasury Guard reads your account through the Hedera Mirror Node, checks your HBAR reserve, and prepares a top-up when the balance runs low. You set the policy and approve each swap on your own machine.</p>
         </section>
 
         <section className="terminal-demos" id="screens" tabIndex={-1} aria-labelledby="screens-title">
@@ -111,7 +111,7 @@ export function OneCraftHome({ onInstallClick }) {
           <p className="app-eyebrow">Local signing</p>
           <div>
             <h2 id="preview-note-title">You approve every trade.</h2>
-            <p>The agent can prepare and track a trade. Treasury Guard checks the quote and policy again before you sign in your own terminal. You can optionally record the confirmed result with Hedera Consensus Service.</p>
+            <p>Treasury Guard rechecks the quote and policy before you sign. Follow the transaction in HashScan or record a confirmed result with Hedera Consensus Service.</p>
           </div>
         </section>
       </main>

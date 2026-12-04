@@ -45,7 +45,14 @@ export function prefersMarkdown(accept = '') {
 function markdownPage(page) {
   const route = ROUTES[page]
   const introduction = page === 'home' ? DEFAULT_DESCRIPTION : route.description
-  return `# ${route.title}\n\n${introduction}\n\nTreasury Guard checks the HBAR reserve on a Hedera account and prepares policy-limited SAUCE-to-HBAR swaps through SaucerSwap V1. The operator approves and signs locally, then can reconcile the transaction in HashScan.\n\n## Get started\n\n\`${INSTALL_COMMAND}\`\n\n\`${HEDERA_QUOTE_COMMAND}\`\n\n${SITE_LINKS.map((link) => `- ${link}`).join('\n')}\n`
+  return [
+    `# ${route.title}`,
+    introduction,
+    'Treasury Guard checks the HBAR reserve on a Hedera account and prepares policy-limited SAUCE-to-HBAR swaps through SaucerSwap V1. The operator signs locally and can reconcile the transaction through the Hedera Mirror Node and HashScan.',
+    `## Read a Treasury Guard quote\n\nFrom the OneCraft checkout, run:\n\n\`\`\`bash\ncd hedera-treasury\nnpm ci --ignore-scripts\n${HEDERA_QUOTE_COMMAND}\n\`\`\``,
+    `## Install the OneCraft wallet\n\n\`${INSTALL_COMMAND}\``,
+    SITE_LINKS.map(link => `- ${link}`).join('\n'),
+  ].join('\n\n') + '\n'
 }
 
 function markdownResponse(body, status = 200, isHead = false) {

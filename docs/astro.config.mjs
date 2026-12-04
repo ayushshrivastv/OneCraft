@@ -25,6 +25,7 @@ export default defineConfig({
           items: [
             { label: "Architecture", slug: "wallet/architecture" },
             { label: "Capabilities", slug: "wallet/capabilities" },
+            { label: "Hedera Treasury Guard", slug: "wallet/hedera" },
             { label: "Solana Wallet", slug: "wallet/solana" },
             { label: "EVM Wallet", slug: "wallet/evm" },
             { label: "x402 Payments", slug: "wallet/x402" }

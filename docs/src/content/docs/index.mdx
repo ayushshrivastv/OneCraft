@@ -6,9 +6,9 @@ head: []
 
 # OneCraft
 
-OneCraft is a local-first wallet and finance stack for agents.
+OneCraft is a local-first wallet and treasury workspace for agents and their operators. Hedera Treasury Guard checks HBAR reserves, prepares policy-limited SaucerSwap top-ups, and reconciles Hedera transactions after the operator signs locally.
 
-The current product surface is broader than the original Solana MVP. Today the stack combines:
+The workspace also includes:
 
 - a local wallet backend for OpenClaw and Hermes-style hosts
 - a Solana backend for transfers, swaps, staking, and Solana DeFi flows
@@ -20,6 +20,7 @@ The current product surface is broader than the original Solana MVP. Today the s
 
 ## Main parts
 
+- [Hedera Treasury Guard](/wallet/hedera/) — HBAR reserve policy, SaucerSwap quotes, operator signing, and consensus receipts.
 - `agent-wallet/` — authoritative wallet policy, approvals, signing, and execution layer
 - `.openclaw/` — thin OpenClaw bridge
 - `wdk-evm-wallet/` — localhost EVM runtime
@@ -30,14 +31,9 @@ The current product surface is broader than the original Solana MVP. Today the s
 
 At a high level, OneCraft currently exposes:
 
+- Hedera reserve checks, top-up preparation, and optional Hedera Consensus Service receipts
 - cross-wallet basics like capability discovery, address lookup, and balance reads
 - Solana flows for SOL/SPL transfers, swaps, staking, portfolio reads, Bags, Jupiter Earn, Kamino, private payouts, and LI.FI bridging
 - Bitcoin reads plus approval-gated BTC transfers
 - EVM flows for transfers, swaps, Aave, Lido, and LI.FI bridging
 - x402 discovery, request preview, and paid-request execution through the wallet layer
-
-## Beta status
-
-OneCraft is still beta software.
-
-The surface is expanding quickly, so treat these docs as a capability map of the current stack rather than a guarantee that every flow is production-hardened in every environment.

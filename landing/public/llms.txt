@@ -4,7 +4,7 @@
 
 ## When to use OneCraft
 
-Use Treasury Guard to decide whether a Hedera account can hold its current HBAR reserve or needs a top-up. The agent can inspect a quote, prepare an eligible trade, and report the result. The operator approves and signs in a personal terminal. Treasury Guard records a HashScan link and can publish an optional Hedera Consensus Service receipt after confirmation.
+Use Treasury Guard to check whether a Hedera account meets its HBAR reserve target and prepare an eligible top-up. The operator approves and signs in a local terminal. Treasury Guard records a HashScan link, checks the consensus result through the Hedera Mirror Node, and can publish an optional Hedera Consensus Service receipt after confirmation.
 
 - [Treasury Guard](https://onecraftwallet.vercel.app/wallet): HBAR reserve checks, SaucerSwap top-ups, and transaction reconciliation.
 - [Setup guide](https://onecraftwallet.vercel.app/how-to-use): Installation, account prerequisites, and the treasury workflow.
@@ -12,8 +12,8 @@ Use Treasury Guard to decide whether a Hedera account can hold its current HBAR 
 
 ## CLI and source
 
-- [Official npm CLI](https://www.npmjs.com/package/@onecraft/wallet): Run `npx --yes @onecraft/wallet@latest install` to install. Run `npx --yes @onecraft/wallet@latest hedera-treasury quote --spend-units 1000000` for a one-SAUCE quote.
-- [OneCraft on GitHub](https://github.com/ayushshrivastv/OneCraft): Source and the Treasury Guard operator guide.
+- [Official npm CLI](https://www.npmjs.com/package/@onecraft/wallet): Run `npx --yes @onecraft/wallet@latest install` to install the wallet.
+- [Treasury Guard package](https://github.com/ayushshrivastv/OneCraft/tree/main/hedera-treasury): Run `node hedera-treasury/bin/treasury-guard.mjs quote --spend-units 1000000` from the OneCraft checkout for a live SaucerSwap quote.
 
 ## Website API
 

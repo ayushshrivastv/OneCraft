@@ -5,8 +5,7 @@ description: Preview or prepare policy-limited testnet HBAR top-ups with OneCraf
 
 # OneCraft Treasury Guard
 
-Use `node bin/openclaw-agent-wallet.mjs hedera-treasury` from the OneCraft
-checkout. Ask for the local policy path if the operator uses a custom location.
+Use `node hedera-treasury/bin/treasury-guard.mjs` from the OneCraft checkout. Ask for the local policy path if the operator uses a custom location.
 Each command below uses the CLI prefix above.
 
 1. Use `preview [--policy <path>] [--spend-units <integer>]` to check the

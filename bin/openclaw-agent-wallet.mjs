@@ -3201,8 +3201,11 @@ if (command === "connectors") {
 }
 
 if (command === "hedera-treasury") {
-  const { runTreasuryCli } = await import("../integrations/hedera/treasury-guard/src/treasury-cli.mjs");
-  process.exit(await runTreasuryCli(args.slice(1), { home: resolveOpenclawHome() }));
+  const { runTreasuryCli } = await import("../hedera-treasury/src/treasury-cli.mjs");
+  process.exit(await runTreasuryCli(args.slice(1), {
+    stateDir: path.join(resolveOpenclawHome(), "hedera-treasury"),
+    commandName: "wallet hedera-treasury",
+  }));
 }
 
 if (command === "mcp") {

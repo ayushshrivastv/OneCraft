@@ -1,0 +1,49 @@
+---
+title: Hedera Treasury Guard
+description: Configure HBAR reserves and approve SaucerSwap top-ups with OneCraft.
+head: []
+---
+
+Treasury Guard keeps HBAR available for network fees. It compares a Hedera
+account’s balance against a reserve target and reports `hold` when the target
+is met. For a low reserve, it checks the account’s SAUCE balance, router
+allowance, and a SaucerSwap V1 quote. A qualified plan includes the spend,
+recipient, minimum HBAR output, maximum fee, and approval deadline.
+
+## Run a reserve check
+
+Use Node.js 22 or later. From the OneCraft checkout, run the following commands.
+
+```bash
+cd hedera-treasury
+npm ci --ignore-scripts
+node bin/treasury-guard.mjs quote
+cp examples/treasury-policy.example.json ./treasury-policy.json
+```
+
+Set your Hedera testnet account ID and reserve limits in the policy. The
+account needs HBAR for network fees, an associated SAUCE balance, and an
+allowance for the SaucerSwap V1 router sized to the trades you plan to approve.
+[Account requirements and policy fields](https://github.com/ayushshrivastv/OneCraft/tree/main/hedera-treasury#set-the-reserve-policy)
+
+```bash
+node bin/treasury-guard.mjs preview --policy ./treasury-policy.json
+node bin/treasury-guard.mjs prepare --policy ./treasury-policy.json
+```
+
+## Approve and reconcile
+
+Replace `PLAN_ID` with the ID returned by `prepare`. Review the terms and enter
+the approval phrase and account key at the terminal prompts. The CLI rechecks
+the policy and quote before signing.
+
+```bash
+node bin/treasury-guard.mjs execute PLAN_ID --policy ./treasury-policy.json
+node bin/treasury-guard.mjs status PLAN_ID --live
+```
+
+Treasury Guard records the Hedera transaction ID and HashScan link before
+submission. The live status command reports the consensus result from the
+Hedera Mirror Node once it is indexed. Set `audit_topic_id` in the policy
+to publish a receipt to Hedera Consensus Service after a confirmed top-up.
+[Treasury Guard source and operator guide](https://github.com/ayushshrivastv/OneCraft/tree/main/hedera-treasury)

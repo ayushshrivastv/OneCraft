@@ -42,7 +42,7 @@ export function evmEntity(id) {
 }
 
 export function createMarket(fetchImpl = fetchMirror) {
-  async function request(path, body) {
+  async function request(path, body, { allowMissing = false } = {}) {
     let response;
     try {
       response = await fetchImpl(`${MIRROR}${path}`, {
@@ -55,6 +55,7 @@ export function createMarket(fetchImpl = fetchMirror) {
     } catch {
       throw new Error("The Hedera testnet mirror node could not be reached.");
     }
+    if (allowMissing && response.status === 404) return null;
     if (!response.ok) throw new Error(`Hedera testnet mirror request failed (HTTP ${response.status}).`);
     return response.json();
   }
@@ -64,6 +65,29 @@ export function createMarket(fetchImpl = fetchMirror) {
       const account = await request(`/api/v1/accounts/${id}`);
       if (account.account !== id || account.deleted !== false) throw new Error("Hedera testnet account is unavailable.");
       return account;
+    },
+
+    async transaction(id) {
+      const parts = /^(0\.0\.[1-9]\d{0,18})@(\d{1,12})\.(\d{1,9})$/.exec(id);
+      if (!parts) throw new Error("Invalid recorded Hedera transaction ID.");
+      const [, account, seconds, nanos] = parts;
+      const mirrorId = `${account}-${seconds}-${nanos.padStart(9, "0")}`;
+      const payload = await request(`/api/v1/transactions/${mirrorId}?nonce=0&scheduled=false`, undefined, { allowMissing: true });
+      if (payload === null) return { state: "not_indexed" };
+      if (!Array.isArray(payload.transactions)) throw new Error("Invalid Hedera transaction response.");
+      const records = payload.transactions.filter(tx => tx.transaction_id === mirrorId &&
+        tx.nonce === 0 && tx.scheduled === false && tx.result !== "DUPLICATE_TRANSACTION");
+      if (!records.length) return { state: "not_indexed" };
+      const [tx] = records;
+      if (records.length !== 1 || !/^[A-Z][A-Z_0-9]+$/.test(tx.result ?? "") ||
+          !/^\d+\.\d{9}$/.test(tx.consensus_timestamp ?? "")) {
+        throw new Error("Invalid Hedera consensus record.");
+      }
+      return {
+        state: tx.result === "SUCCESS" ? "confirmed" : "failed",
+        result: tx.result,
+        consensus_timestamp: tx.consensus_timestamp,
+      };
     },
 
     async quote(spend) {

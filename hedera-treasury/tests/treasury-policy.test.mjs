@@ -101,7 +101,32 @@ test("testnet mirror decodes the live contract response and looks up allowance b
   await assert.rejects(mirror.quote(2n), /inconsistent quote/);
 });
 
-test("CLI prepares local state and prevents execution without an interactive terminal", async t => {
+test("transaction lookup reconciles only the original unscheduled consensus record", async () => {
+  const id = "0.0.1001@1234567890.123456789";
+  const mirrorId = "0.0.1001-1234567890-123456789";
+  const consensus_timestamp = "1234567891.123456789";
+  const record = { transaction_id: mirrorId, nonce: 0, scheduled: false, result: "SUCCESS", consensus_timestamp };
+  const mirror = createMarket(async url => {
+    assert.equal(new URL(url).pathname, `/api/v1/transactions/${mirrorId}`);
+    assert.equal(new URL(url).search, "?nonce=0&scheduled=false");
+    return Response.json({ transactions: [
+      { ...record, nonce: 1 },
+      { ...record, scheduled: true },
+      { ...record, result: "DUPLICATE_TRANSACTION" },
+      record,
+    ] });
+  });
+  assert.deepEqual(await mirror.transaction(id), { state: "confirmed", result: "SUCCESS", consensus_timestamp });
+  const pending = createMarket(async () => new Response(null, { status: 404 }));
+  assert.deepEqual(await pending.transaction(id), { state: "not_indexed" });
+  const failing = createMarket(async () => Response.json({ transactions: [
+    { ...record, result: "CONTRACT_REVERT_EXECUTED" },
+  ] }));
+  assert.deepEqual(await failing.transaction(id), { state: "failed", result: "CONTRACT_REVERT_EXECUTED", consensus_timestamp });
+  await assert.rejects(mirror.transaction("../accounts"), /Invalid recorded Hedera transaction ID/);
+});
+
+test("the standalone CLI reads saved plans and requires an interactive signer", async t => {
   const home = await mkdtemp(join(tmpdir(), "onecraft-hedera-test-"));
   t.after(() => rm(home, { recursive: true, force: true }));
   const state = join(home, "hedera-treasury");
@@ -109,19 +134,35 @@ test("CLI prepares local state and prevents execution without an interactive ter
   await writeFile(join(state, "policy.json"), JSON.stringify(input));
   let output = "";
   const stdout = new Writable({ write(chunk, _encoding, cb) { output += chunk; cb(); } });
-  assert.equal(await runTreasuryCli(["prepare", "--spend-units", "1000000"], { home, market, stdout }), 0);
+  assert.equal(await runTreasuryCli(["prepare", "--spend-units", "1000000"], { stateDir: state, market, stdout }), 0);
   const { plan_id: id, ...plan } = JSON.parse(output);
   assert.equal(id, digest(plan));
   assert.deepEqual(JSON.parse(await readFile(join(state, "plans", id + ".json"), "utf8")), plan);
 
-  const run = (command) => spawnSync(process.execPath,
-    [fileURLToPath(new URL("../../../../bin/openclaw-agent-wallet.mjs", import.meta.url)), "hedera-treasury", command, id], {
-      env: { ...process.env, OPENCLAW_HOME: home }, encoding: "utf8",
-    });
+  const standalone = fileURLToPath(new URL("../bin/treasury-guard.mjs", import.meta.url));
+  const run = command => spawnSync(process.execPath, [standalone, command, id], {
+    cwd: home,
+    env: { ...process.env, ONECRAFT_TREASURY_HOME: state },
+    encoding: "utf8",
+  });
   const status = run("status");
   assert.equal(status.status, 0, status.stderr);
-  assert.equal(JSON.parse(status.stdout).state, "prepared");
+  assert.deepEqual(JSON.parse(status.stdout), { state: "prepared", plan_id: id });
   const execute = run("execute");
   assert.equal(execute.status, 1);
   assert.match(execute.stderr, /personal terminal/);
+
+  const transaction_id = "0.0.1001@1234567890.123456789";
+  const attempt = { state: "submission_attempted", plan_id: id, transaction_id };
+  const attemptPath = join(state, "plans", id + ".attempt.json");
+  await writeFile(attemptPath, JSON.stringify(attempt));
+  output = "";
+  const observed = { state: "confirmed", result: "SUCCESS", consensus_timestamp: "1234567891.123456789" };
+  const live = { transaction: async transactionId => {
+    assert.equal(transactionId, transaction_id);
+    return observed;
+  } };
+  assert.equal(await runTreasuryCli(["status", id, "--live"], { stateDir: state, market: live, stdout }), 0);
+  assert.deepEqual(JSON.parse(output), { ...attempt, mirror: observed });
+  assert.deepEqual(JSON.parse(await readFile(attemptPath, "utf8")), attempt);
 });

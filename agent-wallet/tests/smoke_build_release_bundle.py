@@ -57,7 +57,8 @@ def main() -> None:
     _write(source_root / "mcp" / "server.py", "print('mcp')\n")
     _write(source_root / "mcp" / "scripts" / "run_mcp.sh", "#!/bin/sh\n")
     _write(source_root / "bin" / "openclaw-agent-wallet.mjs", "// cli\n")
-    treasury = source_root / "integrations" / "hedera" / "treasury-guard"
+    treasury = source_root / "hedera-treasury"
+    _write(treasury / "bin" / "treasury-guard.mjs", "// standalone entry point\n")
     _write(treasury / "src" / "treasury-cli.mjs", "// treasury cli\n")
     _write(treasury / "tests" / "treasury-policy.test.mjs", "// test\n")
     _write(treasury / "node_modules" / "example" / "package.json", "{}\n")
@@ -113,7 +114,8 @@ def main() -> None:
     assert f"{bundle_root}/mcp/scripts/run_mcp.sh" in names
     assert f"{bundle_root}/bin/openclaw-agent-wallet.mjs" in names
     assert f"{bundle_root}/package.json" in names
-    assert f"{bundle_root}/integrations/hedera/treasury-guard/src/treasury-cli.mjs" in names
+    assert f"{bundle_root}/hedera-treasury/bin/treasury-guard.mjs" in names
+    assert f"{bundle_root}/hedera-treasury/src/treasury-cli.mjs" in names
     assert f"{bundle_root}/scripts/check_release_version.mjs" in names
     assert f"{bundle_root}/.claude-plugin/marketplace.json" in names
     assert f"{bundle_root}/VERSION" in names
@@ -125,8 +127,8 @@ def main() -> None:
     assert f"{bundle_root}/solana-8004/package.json" not in names
     assert f"{bundle_root}/landing/package.json" not in names
     assert f"{bundle_root}/docs/package.json" not in names
-    assert f"{bundle_root}/integrations/hedera/treasury-guard/tests/treasury-policy.test.mjs" not in names
-    assert f"{bundle_root}/integrations/hedera/treasury-guard/node_modules/example/package.json" not in names
+    assert f"{bundle_root}/hedera-treasury/tests/treasury-policy.test.mjs" not in names
+    assert f"{bundle_root}/hedera-treasury/node_modules/example/package.json" not in names
     assert f"{bundle_root}/bot_mvp.md" not in names
     assert f"{bundle_root}/agent-wallet/graphify-out/cache.json" not in names
     assert f"{bundle_root}/.openclaw/extensions-local/cache.txt" not in names

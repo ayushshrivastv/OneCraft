@@ -10,10 +10,11 @@ OneCraft is built around one rule:
 
 the agent gets wallet capabilities, not wallet ownership.
 
-That rule now spans three backend families:
+The wallet includes:
 
 - Solana in `agent-wallet`
 - EVM through the local `wdk-evm-wallet` runtime
+- [Hedera Treasury Guard](/wallet/hedera/) through a local CLI with operator-held keys
 
 ## Core safety boundaries
 
@@ -50,6 +51,7 @@ Current responsibilities are split like this:
 - Hermes integration stays a bridge to the same Python backend, not a fork of wallet logic
 - `provider-gateway` stays non-custodial and provider-oriented
 - the local EVM runtime keeps its own local wallet storage and host-only setup path
+- `hedera-treasury` owns HBAR reserve policy, Hedera account reads, SaucerSwap plans, local signing, and HCS receipts
 
 ## Mainnet behavior
 
