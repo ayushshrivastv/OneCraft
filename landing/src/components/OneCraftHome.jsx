@@ -1,6 +1,5 @@
-import { ArrowDown, ArrowLeftRight, ArrowRight, Receipt, ShieldCheck } from 'lucide-react'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 import { AppIcon, InstallButton } from './OneCraftLayout'
-import { OneCraftTerminalPreview } from './OneCraftTerminalPreview'
 
 const facts = [
   { label: 'Treasury network', value: 'Hedera' },
@@ -9,40 +8,25 @@ const facts = [
   { label: 'Install', value: 'npx' },
 ]
 
-const previews = [
+const demos = [
   {
-    kind: 'reserve',
-    label: 'Treasury Guard',
-    title: 'Keep HBAR in reserve.',
-    description: 'Check your Hedera account against the HBAR target you set. If the reserve is funded, your agent reports a hold.',
-    tone: 'blue',
-    icon: ShieldCheck,
-    callout: 'Your HBAR reserve policy',
+    id: 'base-swap',
+    title: 'Swap USDC for ETH',
+    description: 'OneCraft executes a USDC-to-ETH swap in Claude Code and returns a BaseScan transaction link.',
+    src: '/demos/base-swap.mp4',
   },
   {
-    kind: 'swap',
-    label: 'SaucerSwap V1',
-    title: 'Prepare a top-up.',
-    description: 'When the reserve falls below target, Treasury Guard checks balances and allowance, then quotes a policy-limited SAUCE-to-HBAR swap.',
-    tone: 'stone',
-    icon: ArrowLeftRight,
-    callout: 'SAUCE to HBAR',
-  },
-  {
-    kind: 'receipt',
-    label: 'Approval and receipts',
-    title: 'Approve and reconcile.',
-    description: 'Review the exact trade and sign locally. Follow the transaction in HashScan and optionally log a receipt to Hedera Consensus Service.',
-    tone: 'lilac',
-    icon: Receipt,
-    callout: 'Sign in your own terminal',
+    id: 'x402-domain-registration',
+    title: 'Register a domain with x402',
+    description: 'The agent previews the cost and fee for OneCraft.base.eth, then reports the confirmed registration after approval.',
+    src: '/demos/x402-domain-registration.mp4',
   },
 ]
 
 const flow = [
   { title: 'Install and connect your agent', description: 'Run the npx installer and restart Codex, Cursor, Claude Code, OpenClaw, or Hermes.', href: '#install' },
-  { title: 'Set your HBAR reserve', description: 'Choose your Hedera account, reserve target, and limits for SAUCE spend, fees, and slippage.', href: '/how-to-use#treasury-policy-title' },
-  { title: 'Review a SaucerSwap top-up', description: 'Check the prepared trade, approve it in your terminal, and reconcile the result in HashScan.', href: '/wallet#page-intro' },
+  { title: 'Set your HBAR reserve', description: 'Choose your Hedera account, reserve target, and spending limits. Treasury Guard reports a hold when your reserve meets its target.', href: '/how-to-use#treasury-policy-title' },
+  { title: 'Review a SaucerSwap top-up', description: 'When the reserve runs low, Treasury Guard checks the balance and allowance before preparing a SAUCE-to-HBAR quote. Approve it locally and verify the result in HashScan.', href: '/wallet#page-intro' },
 ]
 
 export function OneCraftHome({ onInstallClick }) {
@@ -74,33 +58,31 @@ export function OneCraftHome({ onInstallClick }) {
           <p>Your agent checks Hedera balances, tracks your HBAR reserve, and prepares a top-up when the account runs low. You set the policy and approve each swap on your own machine.</p>
         </section>
 
-        <figure className="app-overview">
-          <div className="app-overview__stage">
-            <div className="overview-terminal"><OneCraftTerminalPreview kind="reserve" /></div>
-            <div className="overview-terminal overview-terminal--install"><OneCraftTerminalPreview kind="install" /></div>
-            <div className="overview-terminal"><OneCraftTerminalPreview kind="swap" /></div>
-          </div>
-          <figcaption><span>Install OneCraft, check your reserve, and prepare a top-up.</span><span>Terminal previews</span></figcaption>
-        </figure>
-
-        <section className="screen-gallery" id="screens" tabIndex={-1} aria-labelledby="screens-title">
+        <section className="terminal-demos" id="screens" tabIndex={-1} aria-labelledby="screens-title">
           <div className="section-heading">
-            <p className="app-eyebrow">Inside OneCraft</p>
-            <h2 id="screens-title">How Treasury Guard works.</h2>
+            <p className="app-eyebrow">Base demos</p>
+            <h2 id="screens-title">OneCraft in the terminal.</h2>
           </div>
-          <div className="screen-gallery__track" role="region" aria-label="OneCraft capability gallery" tabIndex={0}>
-            {previews.map(({ kind, label, title, description, tone, icon, callout }) => {
-              const Icon = icon
-              return (
-                <article className="screen-card" key={kind}>
-                  <div className={`screen-card__visual screen-card__visual--${tone}`}>
-                    <div className="screen-callout"><Icon size={21} strokeWidth={1.7} aria-hidden="true" /><span>{callout}</span></div>
-                    <div className="screen-terminal"><OneCraftTerminalPreview kind={kind} /></div>
-                  </div>
-                  <div className="screen-card__copy"><p>{label}</p><h3>{title}</h3><span>{description}</span></div>
-                </article>
-              )
-            })}
+          <div className="terminal-demos__grid">
+            {demos.map(({ id, title, description, src }) => (
+              <figure className="terminal-demo" key={id}>
+                <video
+                  className="terminal-demo__video"
+                  src={src}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-labelledby={`${id}-title`}
+                  aria-describedby={`${id}-description`}
+                >
+                  <a href={src}>Watch {title.toLowerCase()}</a>
+                </video>
+                <figcaption>
+                  <h3 id={`${id}-title`}>{title}</h3>
+                  <p id={`${id}-description`}>{description}</p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 
@@ -126,7 +108,7 @@ export function OneCraftHome({ onInstallClick }) {
           <p className="app-eyebrow">Local signing</p>
           <div>
             <h2 id="preview-note-title">You approve every trade.</h2>
-            <p>The agent can prepare and track a trade. Treasury Guard checks the quote and policy again before you sign with your Hedera account in your own terminal.</p>
+            <p>The agent can prepare and track a trade. Treasury Guard checks the quote and policy again before you sign in your own terminal. You can optionally record the confirmed result with Hedera Consensus Service.</p>
           </div>
         </section>
       </main>
