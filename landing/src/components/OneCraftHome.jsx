@@ -69,6 +69,9 @@ export function OneCraftHome({ onInstallClick }) {
                 <video
                   className="terminal-demo__video"
                   src={src}
+                  autoPlay
+                  loop
+                  muted
                   controls
                   playsInline
                   preload="metadata"
