@@ -1,0 +1,20 @@
+{
+  "name": "agentlayer",
+  "description": "OneCraft plugins for Claude Code. Install the wallet bridge and its backend runtime without leaving the CLI.",
+  "owner": {
+    "name": "OneCraft",
+    "url": "https://github.com/ayushshrivastv/OneCraft"
+  },
+  "renames": {
+    "agent-wallet": "wallet"
+  },
+  "plugins": [
+    {
+      "name": "wallet",
+      "displayName": "OneCraft Wallet",
+      "description": "Bridge to the local OneCraft wallet runtime (Solana, Bitcoin, EVM). Installs and connects the backend runtime on first use.",
+      "category": "development",
+      "source": "./claude-code/plugins/agent-wallet"
+    }
+  ]
+}

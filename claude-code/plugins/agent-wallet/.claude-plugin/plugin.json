@@ -1,0 +1,19 @@
+{
+  "name": "wallet",
+  "displayName": "Agent Wallet",
+  "version": "0.1.147",
+  "description": "Claude Code bridge for the existing OneCraft wallet runtime. Connects to Solana and EVM wallets without creating a new one.",
+  "author": {
+    "name": "OneCraft"
+  },
+  "homepage": "https://github.com/lopushok9/Agent-Layer",
+  "repository": "https://github.com/lopushok9/Agent-Layer",
+  "license": "SEE LICENSE IN ../../../LICENSE",
+  "keywords": [
+    "claude-code",
+    "wallet",
+    "solana",
+    "evm",
+    "agentlayer"
+  ]
+}
