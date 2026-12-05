@@ -1,0 +1,9 @@
+name: agent-wallet
+version: 0.1.147
+description: Thin Hermes Agent bridge to the existing OneCraft/OpenClaw wallet backend
+provides_tools:
+  - agent_wallet_tools
+  - agent_wallet_invoke
+  - agent_wallet_approve
+  - agent_wallet_evm_status
+  - agent_wallet_evm_setup
