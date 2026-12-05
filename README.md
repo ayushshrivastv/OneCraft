@@ -1,8 +1,15 @@
 # OneCraft Wallet
 
+[![OneCraft Wallet on npm](https://img.shields.io/npm/v/%40onecraft%2Fwallet?label=npm&logo=npm&color=cb3837)](https://www.npmjs.com/package/@onecraft/wallet)
+[![Hedera Treasury Guard](https://img.shields.io/badge/Hedera-Treasury%20Guard-26252b?logo=hedera&logoColor=white)](integrations/hedera/treasury-guard/README.md)
+
 OneCraft Wallet is a Hedera treasury workspace for AI agents and the people who operate them. Its Treasury Guard helps keep a Hedera account funded with HBAR for network fees. An agent checks the account against an operator-defined reserve, prepares a SAUCE-to-HBAR swap when the reserve falls below target, and returns the transaction terms for approval. The operator signs from a local terminal and can trace the result back to Hedera using the transaction ID.
 
-[OneCraft website](https://onecraftwallet.vercel.app/) · [Install from npm](https://www.npmjs.com/package/@onecraft/wallet) · [Treasury Guard operator guide](integrations/hedera/treasury-guard/README.md)
+[OneCraft website](https://onecraftwallet.vercel.app/) · [OneCraft Wallet on npm](https://www.npmjs.com/package/@onecraft/wallet) · [Treasury Guard operator guide](integrations/hedera/treasury-guard/README.md)
+
+**Terminal demo** · Swap USDC for ETH on Base inside Claude Code.
+
+https://github.com/user-attachments/assets/55382ca2-702b-4c74-abdf-9977937cba5c
 
 ## How OneCraft uses Hedera
 
