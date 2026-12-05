@@ -1,0 +1,37 @@
+{
+  "name": "agent-wallet",
+  "version": "0.1.147",
+  "description": "Codex plugin bridge for the OneCraft wallet runtime.",
+  "author": {
+    "name": "OneCraft"
+  },
+  "homepage": "https://github.com/lopushok9/Agent-Layer",
+  "repository": "https://github.com/lopushok9/Agent-Layer",
+  "license": "SEE LICENSE IN ../../../LICENSE",
+  "keywords": [
+    "codex",
+    "wallet",
+    "solana",
+    "evm",
+    "agentlayer"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "OneCraft Wallet",
+    "shortDescription": "Use the local OneCraft wallet runtime directly in Codex",
+    "longDescription": "Connect your existing local OneCraft wallet to Codex. The plugin reuses the current OpenClaw runtime, keeps secrets local, and exposes the same Solana, EVM, x402, Jupiter, Kamino, LI.FI, and Bags tools through a Codex-native MCP bridge.",
+    "developerName": "OneCraft",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/lopushok9/Agent-Layer",
+    "privacyPolicyURL": "https://openai.com/policies/privacy-policy/",
+    "termsOfServiceURL": "https://openai.com/policies/terms-of-use/",
+    "defaultPrompt": "Use my existing OneCraft wallet here in Codex, preview wallet writes first, and execute only after explicit confirmation.",
+    "brandColor": "#0F766E"
+  }
+}
