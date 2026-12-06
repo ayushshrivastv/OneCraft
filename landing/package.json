@@ -12,6 +12,7 @@
     "db:migrate": "node scripts/migrate-onboarding.mjs",
     "prerender": "node scripts/prerender.mjs",
     "preview": "vite preview",
+    "test:install-dialog": "playwright test",
     "test:onboarding": "node --test tests/onboarding/*.test.js"
   },
   "dependencies": {
@@ -34,6 +35,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@playwright/test": "1.65.2",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",

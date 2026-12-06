@@ -21,6 +21,15 @@ Apply the Better Auth and welcome onboarding tables:
 npm run db:migrate
 ```
 
+## Install dialog browser tests
+
+Run from `landing/` after installing dependencies.
+
+```bash
+npx playwright install chromium --only-shell
+npm run test:install-dialog
+```
+
 ## Production Build
 
 ```bash
