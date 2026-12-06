@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -316,6 +317,8 @@ print(json.dumps({'ref': ref, 'root': str(vault.root)}))
     settings_path.write_text('model = "user-chosen-model"\n[custom]\nkeep = true\n')
     preserved_files[settings_path] = sha256_file(settings_path)
     sealed_hash_before = sha256_file(sealed_path)
+    protected_paths = {wallet_path, sealed_path, *preserved_files}
+    original_modes = {path: stat.S_IMODE(path.stat().st_mode) for path in protected_paths}
 
     update_env = dict(env)
     update_cli, operation = new_cli, "install"
@@ -369,6 +372,8 @@ print(json.dumps({'ref': ref, 'root': str(vault.root)}))
     for file, digest in preserved_files.items():
         assert sha256_file(file) == digest, f'upgrade modified existing state: {file.relative_to(home)}'
     assert json.loads(config_path.read_text())['upgrade_test_custom_setting'] == config['upgrade_test_custom_setting']
+    for path, mode in original_modes.items():
+        assert stat.S_IMODE(path.stat().st_mode) == mode, f'upgrade changed access mode: {path.relative_to(home)}'
     restored = python_json(new_python, f'''
 import json
 from agent_wallet.card_vault import CardVault
