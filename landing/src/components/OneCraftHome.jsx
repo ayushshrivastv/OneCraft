@@ -72,7 +72,7 @@ export function OneCraftHome({ onInstallClick }) {
           </dl>
         </aside>
 
-        <section className="app-introduction" id="about" aria-label="About OneCraft">
+        <section className="app-introduction" id="about" tabIndex={-1} aria-label="About OneCraft">
           <p>Connect your agent to balances, swaps, and x402 payments through one shared wallet. You keep control of keys and signing on your machine.</p>
         </section>
 
@@ -85,7 +85,7 @@ export function OneCraftHome({ onInstallClick }) {
           <figcaption><span>Install. Manage your wallet. Make payments.</span><span>Example terminal sessions</span></figcaption>
         </figure>
 
-        <section className="screen-gallery" id="screens" aria-labelledby="screens-title">
+        <section className="screen-gallery" id="screens" tabIndex={-1} aria-labelledby="screens-title">
           <div className="section-heading">
             <p className="app-eyebrow">Inside OneCraft</p>
             <h2 id="screens-title">From install to your first payment.</h2>
@@ -106,7 +106,7 @@ export function OneCraftHome({ onInstallClick }) {
           </div>
         </section>
 
-        <section className="connected-flow" id="flow" aria-labelledby="flow-title">
+        <section className="connected-flow" id="flow" tabIndex={-1} aria-labelledby="flow-title">
           <div className="section-heading">
             <p className="app-eyebrow">How it works</p>
             <h2 id="flow-title">Set up once. Use it across agents.</h2>
