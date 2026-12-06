@@ -31,7 +31,7 @@ export function InstallButton({ className, onClick }) {
 export function AppIcon({ className = '' }) {
   return (
     <span className={`app-icon ${className}`.trim()} aria-hidden="true">
-      <img src="/onecraft-logo.webp" alt="" width="800" height="999" />
+      <img src="/onecraft-logo.webp" alt="" width="800" height="999" decoding="async" />
     </span>
   )
 }

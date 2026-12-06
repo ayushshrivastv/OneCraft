@@ -8,6 +8,7 @@ import middleware, { prefersMarkdown } from '../../middleware.js'
 import { methodNotAllowed, sendApiError } from '../../api/_lib/http.js'
 import { OnboardingError } from '../../api/_lib/invites.js'
 import { ROUTES } from '../../src/routes.js'
+import { INSTALL_COMMAND } from '../../src/utils/installCommand.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const request = (pathname, accept = 'text/html') => new Request(`https://www.agent-layer.tech${pathname}`, { headers: { Accept: accept } })
@@ -31,7 +32,7 @@ describe('agent-facing website responses', () => {
     const body = await markdown.text()
     assert.match(body, /# OneCraft Wallet/)
     assert.match(body, /OneCraft Wallet is a local wallet for AI agents/)
-    assert.match(body, /npx --yes @onecraft\/wallet@latest install/)
+    assert.ok(body.includes(INSTALL_COMMAND))
     assert.match(body, /\[Setup guide\]\(\/how-to-use\)/)
 
     const html = middleware(request('/', 'text/html'))
@@ -150,7 +151,10 @@ describe('published OpenAPI document', () => {
     assert.match(policy, /Deprecation: @<Unix timestamp>/)
     assert.match(policy, /Sunset/)
     assert.match(html, /rel="describedby" href="https:\/\/www\.agent-layer\.tech\/llms\.txt"/)
-    assert.equal(structuredData['@graph'].find((item) => item['@type'] === 'SoftwareApplication').name, 'OneCraft Wallet')
+    const software = structuredData['@graph'].find((item) => item['@type'] === 'SoftwareApplication')
+    assert.equal(software.name, 'OneCraft Wallet')
+    assert.equal(software.downloadUrl, 'https://www.npmjs.com/package/@onecraft/wallet')
+    assert.equal(software.installUrl, 'https://www.agent-layer.tech/how-to-use')
     assert.equal(manifest.name, 'OneCraft')
     assert.match(manifest.description, /OneCraft Wallet/)
     assert.match(html, /OneCraft Wallet is a local wallet/)

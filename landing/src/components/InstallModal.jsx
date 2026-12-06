@@ -81,7 +81,7 @@ export function InstallModal({ isOpen, onClose }) {
                   : <><Copy size={15} aria-hidden="true" /> Copy command</>}
               </button>
             </div>
-            <pre className="install-modal-code"><code>{INSTALL_COMMAND}</code></pre>
+            <pre className="install-modal-code" tabIndex={0} role="region" aria-label="OneCraft install command"><code>{INSTALL_COMMAND}</code></pre>
           </div>
           <p className="install-modal-requirements">Requires Node.js 24, npm, and Python 3.</p>
 
