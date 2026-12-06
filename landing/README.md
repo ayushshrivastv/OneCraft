@@ -78,8 +78,10 @@ curl -sS -L -i -H 'X-AgentLayer-API-Version: 2' https://www.agent-layer.tech/api
 The repository already includes `vercel.json` with explicit settings:
 
 - framework: `vite`
+- install command: `npm ci`
 - build command: `npm run build`
 - output directory: `dist`
+- Node.js version: `24.x`
 
 ### Via the Vercel UI
 
