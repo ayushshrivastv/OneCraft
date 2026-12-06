@@ -30,7 +30,7 @@ hosts are OpenClaw, Codex, Cursor, Claude Code, and Hermes.
 npx --yes @onecraft/wallet@latest install --yes
 ```
 
-No per-framework command is needed.
+Restart your agent host after installation so it picks up the installed tools. The [public npm listing](https://www.npmjs.com/package/@onecraft/wallet) shows the latest published version.
 
 ## Capabilities
 

@@ -1,4 +1,5 @@
 import { next } from '@vercel/functions'
+import { INSTALL_COMMAND } from './src/utils/installCommand.js'
 import { DEFAULT_DESCRIPTION, PATH_REDIRECTS, PATH_TO_PAGE, ROUTES, normalizePathname } from './src/routes.js'
 
 const PUBLIC_API_PATHS = new Set([
@@ -44,7 +45,7 @@ export function prefersMarkdown(accept = '') {
 function markdownPage(page) {
   const route = ROUTES[page]
   const introduction = page === 'home' ? DEFAULT_DESCRIPTION : route.description
-  return `# ${route.title}\n\n${introduction}\n\nOneCraft Wallet is a local wallet for AI agents. Keys and signing stay on the user's machine; transactions are subject to wallet policy and approvals.\n\n## Get started\n\n\`npx --yes @onecraft/wallet@latest install\`\n\n${SITE_LINKS.map((link) => `- ${link}`).join('\n')}\n`
+  return `# ${route.title}\n\n${introduction}\n\nOneCraft Wallet is a local wallet for AI agents. Keys and signing stay on the user's machine; transactions are subject to wallet policy and approvals.\n\n## Get started\n\n\`${INSTALL_COMMAND}\`\n\n${SITE_LINKS.map((link) => `- ${link}`).join('\n')}\n`
 }
 
 function markdownResponse(body, status = 200, isHead = false) {
