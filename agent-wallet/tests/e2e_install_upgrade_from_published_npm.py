@@ -397,9 +397,20 @@ print(json.dumps({{'vault_decrypted': True}}))
     assert sha256_file(wallet_path) == wallet_hash_before
     assert sha256_file(sealed_path) == sealed_hash_before
 
+    restored_release = run(
+        ["node", str(new_cli), "rollback", "--to", new_version],
+        cwd=temp_root,
+        env=env,
+    )
+    assert json.loads(restored_release.stdout)["active_version"] == new_version
+    assert (runtime_base / "current").resolve() == new_root.resolve()
+    assert (runtime_base / "previous").resolve() == old_root.resolve()
+    assert sha256_file(wallet_path) == wallet_hash_before
+    assert sha256_file(sealed_path) == sealed_hash_before
+
     print(
         "e2e_install_upgrade_from_published_npm OK: "
-        f"{old_version} -> {new_version} via {operation}, rollback checked, "
+        f"{old_version} -> {new_version} via {operation}, rollback and restoration checked, "
         "wallets, boot key, encrypted vault, operations, personal Kernel key and settings preserved; "
         f"candidate sha256={sha256_file(new_archive)}"
     )
