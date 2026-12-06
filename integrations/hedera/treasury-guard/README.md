@@ -82,11 +82,18 @@ in an interactive terminal. This workflow uses dedicated testnet state under
 
 ## Development
 
-The [source](src/) contains the CLI, policy, mirror client, and signer.
-The root `npm run check` includes the policy and CLI tests. To run both
-Treasury Guard test suites, install the signing SDK and run the following
-from the repository root.
+| Folder | Contents |
+| --- | --- |
+| [src](src/) | CLI, policy evaluator, mirror client, and signer |
+| [tests](tests/) | Policy, CLI, and local signing tests |
+| [examples](examples/) | Example treasury policies |
+| [skills](skills/) | Agent instructions for treasury workflows |
+
+Run the full Treasury Guard test suite from the repository root.
 
 ```sh
-node --test integrations/hedera/treasury-guard/tests/*.test.mjs
+npm --prefix integrations/hedera/treasury-guard ci
+npm --prefix integrations/hedera/treasury-guard test
 ```
+
+The root `npm run check` also runs the policy and CLI tests.

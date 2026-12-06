@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { Writable } from "node:stream";
+import { fileURLToPath } from "node:url";
 import { runTreasuryCli } from "../src/treasury-cli.mjs";
 import { digest, policyFromJson, preview, ROUTER, TESTNET_SAUCE, verifyPrepared } from "../src/treasury-policy.mjs";
 import { createMarket } from "../src/hedera-mirror-client.mjs";
@@ -114,7 +115,7 @@ test("CLI prepares local state and prevents execution without an interactive ter
   assert.deepEqual(JSON.parse(await readFile(join(state, "plans", id + ".json"), "utf8")), plan);
 
   const run = (command) => spawnSync(process.execPath,
-    ["bin/openclaw-agent-wallet.mjs", "hedera-treasury", command, id], {
+    [fileURLToPath(new URL("../../../../bin/openclaw-agent-wallet.mjs", import.meta.url)), "hedera-treasury", command, id], {
       env: { ...process.env, OPENCLAW_HOME: home }, encoding: "utf8",
     });
   const status = run("status");
