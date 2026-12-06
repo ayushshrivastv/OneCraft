@@ -139,7 +139,7 @@ describe('published OpenAPI document', () => {
     assert.match(llms, /npx --yes @onecraft\/wallet@latest install/)
     assert.equal(manifest.name, '@onecraft/wallet')
     assert.equal(manifest.bin.wallet, './bin/openclaw-agent-wallet.mjs')
-    assert.equal(manifest.homepage, 'https://www.agent-layer.tech/')
+    assert.equal(manifest.homepage, 'https://onecraft-ten.vercel.app/')
   })
 
   it('publishes a protocol-correct deprecation policy and discoverable brand metadata', async () => {

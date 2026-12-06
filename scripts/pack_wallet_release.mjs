@@ -41,6 +41,9 @@ try {
   const compatibilityManifest = {
     ...manifest,
     name: legacy,
+    repository: { type: "git", url: "git+https://github.com/lopushok9/Agent-Layer.git" },
+    bugs: { url: "https://github.com/lopushok9/Agent-Layer/issues" },
+    homepage: "https://www.agent-layer.tech/",
     description: "AgentLayer Wallet compatibility package for existing installations and updates.",
     keywords: ["agentlayer", "wallet", "compatibility", "migration"],
   };

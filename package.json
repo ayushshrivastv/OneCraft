@@ -5,12 +5,12 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lopushok9/Agent-Layer.git"
+    "url": "git+https://github.com/ayushshrivastv/OneCraft.git"
   },
   "bugs": {
-    "url": "https://github.com/lopushok9/Agent-Layer/issues"
+    "url": "https://github.com/ayushshrivastv/OneCraft/issues"
   },
-  "homepage": "https://www.agent-layer.tech/",
+  "homepage": "https://onecraft-ten.vercel.app/",
   "bin": {
     "wallet": "./bin/openclaw-agent-wallet.mjs"
   },
