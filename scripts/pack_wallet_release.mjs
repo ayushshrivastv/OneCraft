@@ -11,6 +11,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const destination = resolve(process.argv[2] ?? join(root, "dist", "npm"));
 const canonical = "@onecraft/wallet";
 const legacy = "@agentlayer.tech/wallet";
+const scopeMetadata = new Set(["package.json", "README.md"]);
 
 function pack(directory) {
   const [result] = JSON.parse(execFileSync(
@@ -47,10 +48,19 @@ try {
   writeFileSync(join(staging, "package.json"), JSON.stringify(compatibilityManifest, null, 2) + "\n");
   copyFileSync(join(root, "scripts", "npm", "agentlayer-readme.md"), join(staging, "README.md"));
   const compatibility = pack(staging);
-  const files = result => result.files.map(file => file.path).sort().join("\n");
+  const filePaths = result => result.files.map(file => file.path).sort().join("\n");
   if (primary.name !== canonical || compatibility.name !== legacy ||
-      compatibility.version !== version || files(primary) !== files(compatibility)) {
-    throw new Error("The OneCraft and AgentLayer packages differ in file coverage or release identity.");
+      compatibility.version !== version || filePaths(primary) !== filePaths(compatibility) ||
+      primary.integrity === compatibility.integrity) {
+    throw new Error("Expected separate release artifacts with matching file coverage.");
+  }
+  const compatibilityFiles = new Map(compatibility.files.map(file => [file.path, file]));
+  for (const { path, size, mode } of primary.files) {
+    if (scopeMetadata.has(path)) continue;
+    const matching = compatibilityFiles.get(path);
+    if (matching.size !== size || matching.mode !== mode) {
+      throw new Error(`Shared wallet file differs between release artifacts: ${path}`);
+    }
   }
   console.log(JSON.stringify({
     version,
