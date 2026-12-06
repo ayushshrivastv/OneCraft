@@ -10,7 +10,7 @@
   "bugs": {
     "url": "https://github.com/ayushshrivastv/OneCraft/issues"
   },
-  "homepage": "https://onecraft-ten.vercel.app/",
+  "homepage": "https://onecraftwallet.vercel.app/",
   "bin": {
     "wallet": "./bin/openclaw-agent-wallet.mjs"
   },

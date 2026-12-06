@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { INSTALL_COMMAND } from '../src/utils/installCommand.js'
 
-const origin = new URL(process.argv[2] ?? 'https://onecraft-ten.vercel.app').origin
+const origin = new URL(process.argv[2] ?? 'https://onecraftwallet.vercel.app').origin
 
 async function fetchPage(path, accept) {
   const response = await fetch(new URL(path, origin), {
