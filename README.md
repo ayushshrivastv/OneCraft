@@ -226,3 +226,4 @@ Intents, and EVM accounts through a separate MCP server.
 ## License
 
 OneCraft is distributed under the [PolyForm Small Business License 1.0.0](LICENSE).
+See the [source attribution and required notice](NOTICE.md).
