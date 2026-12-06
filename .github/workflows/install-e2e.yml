@@ -126,3 +126,46 @@ jobs:
 
       - name: Upgrade published compatibility floor to packed candidate
         run: python agent-wallet/tests/e2e_install_upgrade_from_published_npm.py --old-version "${{ matrix.old_version }}"
+
+  current-scope-upgrades:
+    if: github.event_name == 'workflow_dispatch'
+    name: Upgrade through ${{ matrix.scope }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scope: onecraft
+            archive: onecraft-wallet
+            upgrade_argument: ""
+          - scope: agentlayer.tech
+            archive: agentlayer.tech-wallet
+            upgrade_argument: "--legacy-update"
+    env:
+      LEGACY_VERSION: "0.1.144"
+      ARCHIVE_PREFIX: ${{ matrix.archive }}
+      UPGRADE_ARGUMENT: ${{ matrix.upgrade_argument }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Pack both review artifacts
+        run: npm run pack:release -- "$RUNNER_TEMP/wallet-packs"
+
+      - name: Upgrade an existing installation through this scope
+        shell: bash
+        run: |
+          version="$(cat VERSION)"
+          args=(--old-version "$LEGACY_VERSION" --candidate "$RUNNER_TEMP/wallet-packs/$ARCHIVE_PREFIX-$version.tgz")
+          if [[ -n "$UPGRADE_ARGUMENT" ]]; then
+            args+=("$UPGRADE_ARGUMENT")
+          fi
+          python agent-wallet/tests/e2e_install_upgrade_from_published_npm.py "${args[@]}"
