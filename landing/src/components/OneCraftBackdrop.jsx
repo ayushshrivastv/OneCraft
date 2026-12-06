@@ -122,7 +122,7 @@ export function OneCraftBackdrop() {
     function refresh() {
       window.cancelAnimationFrame(frame)
       frame = 0
-      if (renderer) frame = window.requestAnimationFrame(render)
+      if (renderer && !document.hidden) frame = window.requestAnimationFrame(render)
     }
 
     function onScroll() {
@@ -150,6 +150,7 @@ export function OneCraftBackdrop() {
     const observer = new ResizeObserver(resize)
     observer.observe(canvas)
     reducedMotion.addEventListener('change', refresh)
+    document.addEventListener('visibilitychange', refresh)
     window.addEventListener('scroll', onScroll, { passive: true })
     canvas.addEventListener('webglcontextlost', loseContext)
     canvas.addEventListener('webglcontextrestored', restoreContext)
@@ -159,6 +160,7 @@ export function OneCraftBackdrop() {
       window.cancelAnimationFrame(frame)
       observer.disconnect()
       reducedMotion.removeEventListener('change', refresh)
+      document.removeEventListener('visibilitychange', refresh)
       window.removeEventListener('scroll', onScroll)
       canvas.removeEventListener('webglcontextlost', loseContext)
       canvas.removeEventListener('webglcontextrestored', restoreContext)

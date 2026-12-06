@@ -301,8 +301,8 @@ html:has(.onecraft-home) {
     font-size: clamp(2.5rem, 4vw, 3.5rem);
     font-family: var(--display-serif);
     font-weight: 400;
-    letter-spacing: -0.018em;
-    line-height: 1.02;
+    letter-spacing: -0.024em;
+    line-height: 1.06;
     text-wrap: balance;
   }
 
