@@ -383,6 +383,21 @@ html:has(.onecraft-home) {
     line-height: 1.15;
   }
 
+  .app-facts__networks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .app-facts__networks li {
+    display: inline;
+  }
+
+  .app-facts__networks li + li::before {
+    content: ', ';
+    white-space: pre;
+  }
+
   .app-introduction {
     grid-column: 5 / 11;
   }
