@@ -1,0 +1,164 @@
+.ob-step {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.7rem;
+}
+
+.ob-step-number {
+  padding-top: 0.25rem;
+  color: var(--detail-muted);
+  font: 0.75rem/1.5 var(--al-mono);
+}
+
+.ob-provider-grid,
+.ob-claim-row,
+.ob-invite-result,
+.ob-loading {
+  margin-top: 1.25rem;
+}
+
+.ob-provider-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ob-provider-button {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  min-height: 5.25rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--detail-line);
+  border-radius: 0.85rem;
+  background: var(--detail-inset);
+  color: var(--detail-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ob-provider-button:not(:disabled):hover {
+  background: #e5e4ed;
+}
+
+.ob-provider-button:disabled {
+  cursor: default;
+  color: var(--detail-muted);
+}
+
+.ob-provider-button.ob-provider-connected {
+  border-color: var(--detail-text);
+}
+
+.ob-provider-button span,
+.ob-provider-button small,
+.ob-loading,
+.ob-session-row,
+.ob-command-label {
+  color: var(--detail-muted);
+  font-size: 0.83rem;
+}
+
+.ob-provider-button strong {
+  font-size: 1.125rem;
+}
+
+.ob-session-row,
+.ob-command-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ob-session-row {
+  margin-top: 0.85rem;
+}
+
+.ob-session-row button {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--detail-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.ob-divider {
+  height: 1px;
+  margin: 1.75rem 0;
+  background: var(--detail-line);
+}
+
+.ob-claim-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.ob-primary-button,
+.ob-secondary-button {
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 630;
+  cursor: pointer;
+}
+
+.ob-primary-button {
+  background: var(--detail-text);
+  color: white;
+}
+
+.ob-secondary-button {
+  border-color: var(--detail-line);
+  background: var(--detail-inset);
+  color: var(--detail-text);
+}
+
+.ob-primary-button:not(:disabled):hover {
+  background: #3c3c43;
+}
+
+.ob-secondary-button:not(:disabled):hover {
+  border-color: var(--detail-muted);
+}
+
+.ob-primary-button:disabled,
+.ob-secondary-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.ob-invite-result code,
+.ob-skip-command {
+  display: block;
+  margin: 0.75rem 0;
+}
+
+.ob-error {
+  margin-top: 1rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #eac4c9;
+  border-radius: 0.75rem;
+  background: #fdf0f2;
+  color: #862737;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 30rem) {
+  .ob-provider-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ob-claim-row > button {
+    width: 100%;
+  }
+}
