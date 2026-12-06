@@ -1,0 +1,43 @@
+.app-icon {
+  position: relative;
+  display: block;
+  width: 5.5rem;
+  height: 5.5rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #d8c2a3;
+}
+
+.app-icon img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 210%;
+  max-width: none;
+  height: auto;
+  transform: translate(-53%, -49%);
+}
+
+.app-icon--full {
+  height: auto;
+  overflow: visible;
+  border-radius: 0;
+}
+
+.app-icon--full img {
+  position: static;
+  display: block;
+  width: 100%;
+  transform: none;
+}
+
+.app-icon.brand-icon {
+  width: clamp(5rem, 27vw, 6.75rem);
+  height: 2.125rem;
+  flex: none;
+  border-radius: 0.5rem;
+}
+
+.app-icon.brand-icon img {
+  width: 245%;
+}

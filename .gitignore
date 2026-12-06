@@ -1,0 +1,133 @@
+8004.md
+CLAUDE.md
+AGENTS.md
+agent_scenario.md
+X402_INTEGRATION_NOTES.md
+EVM_WALLET_INCIDENT_NOTES.md
+ARCHITECTURE_NOTES.md
+**/AGENTS.md
+
+# Dependencies
+# No trailing slash so symlinked node_modules (e.g. runtime shared-store links) are ignored too.
+node_modules
+**/node_modules
+dist/
+**/dist/
+**/.ssr/
+!.openclaw/extensions/agent-wallet/dist/
+!.openclaw/extensions/agent-wallet/dist/**
+!.openclaw/extensions/pay-bridge/dist/
+!.openclaw/extensions/pay-bridge/dist/**
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+**/.pytest_cache/
+.ruff_cache/
+**/.ruff_cache/
+.mypy_cache/
+**/.mypy_cache/
+.venv/
+**/.venv/
+.runtime-venv/
+**/.runtime-venv/
+*.egg-info/
+**/*.egg-info/
+htmlcov/
+**/htmlcov/
+.coverage
+.coverage.*
+agent-wallet/requirements.txt
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Explicit secrets in agent subprojects
+solana-8004/.env
+solana-8004/.env.*
+agent-a2a-gateway/.env
+agent-a2a-gateway/.env.*
+
+# OS files
+.DS_Store
+*.tgz
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local private application materials
+
+WDK_WALLET_SECURITY_NOTES.md
+WDK_WALLET_NEW_MODEL_IN_PRACTICE.md
+.claude/settings.json
+agent-wallet/SOLANA_SWAP_RELIABILITY_PLAN.md
+agent-wallet/KAMINO_DEFI_RELIABILITY_PLAN.md
+agent-wallet/X402_RELIABILITY_PLAN.md
+about_AL.md
+~$*.docx
+bot_mvp.md
+telegram-mvp-bot/
+RELEASE_BUNDLE_PROCESS.md
+INSTALLER_NEXT_STEPS.md
+RESIDENT_BACKEND_LATENCY_NOTES.md
+video_install_scenario.md
+VERSIONING.md
+/DISTRIBUTION_TARGETS.md
+/SKILL.md
+X_ARTICLE_AGENTLAYER_0_1_28_TO_0_1_47.md
+BOOT_KEY_KEYCHAIN_ARCHITECTURE.md
+
+# Local security planning docs (internal mechanics — not for the public repo)
+docs/superpowers/
+
+# Subagent-driven-development scratch workspace (ledgers, briefs, reports)
+.superpowers/
+
+# Local Superstack reports and scratch artifacts
+.superstack/
+
+# Local npm cache (sandbox installs)
+npm-cache/
+
+# Local benchmark drafts (agentic finance evals — WIP, not for release)
+benchmarks/
+.vercel
+.env*
+
+# Local worktree for the future public ChatGPT x402 plugin. It deliberately
+# forks the production MCP while the directory-facing app is developed.
+x402-chatgpt-plugin/
+
+# graphify generated output (kept locally, not tracked)
+graphify-out/
+.graphify_python
+
+# Local notes and retired experiments (kept locally, not tracked)
+/architecture-corpus/
+/agent-a2a-gateway/
+/solana-8004/
+
+# Locally installed copies of the agent-layer skill (canonical source: skills/agent-layer)
+/.agents/skills/
+/.claude/skills/
+
+# Astro generated cache
+docs/.astro/
+
+# Completed or superseded planning docs (kept locally, not tracked)
+agent-wallet/AGENT_WALLET_PLAN.md
+agent-wallet/X402_BUYER_INTEGRATION_PLAN.md
+agent-wallet/AUTONOMOUS_EXECUTION_PLAN.md
+landing/docs/plans/
+
+# Maintainer release notes (kept locally, not tracked)
+/RELEASING.md
+/AGENT_RELEASES.md
+
+# Local `npx skills` install state
+/skills-lock.json

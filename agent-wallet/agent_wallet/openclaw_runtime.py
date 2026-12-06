@@ -1,0 +1,194 @@
+"""Host-side onboarding helpers for wiring agent-wallet into OpenClaw."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+from agent_wallet.approval import issue_approval_token
+from agent_wallet.boot_key_migration import migrate_boot_key_to_keystore
+from agent_wallet.config import (
+    normalize_evm_network,
+    resolve_wdk_evm_service_url,
+    settings,
+)
+from agent_wallet.evm_user_wallets import ensure_user_evm_wallet_ready
+from agent_wallet.models import OpenClawWalletSessionMetadata
+from agent_wallet.openclaw_adapter import OpenClawWalletAdapter
+from agent_wallet.plugin_bundle import build_openclaw_plugin_bundle
+from agent_wallet.providers.wdk_evm_local import WdkEvmLocalClient
+from agent_wallet.user_wallets import create_openclaw_solana_backend
+from agent_wallet.wallet_layer.base import AgentWalletBackend, WalletBackendError
+from agent_wallet.wallet_layer.wdk_evm import WdkEvmLocalWalletBackend
+
+_boot_key_migration_done = False
+
+
+def ensure_boot_key_migrated_once() -> None:
+    """Run the boot-key keystore migration at most once per process. Never raises.
+
+    Best-effort: a failure here must never block wallet onboarding — the legacy
+    plaintext sources still resolve via ``resolve_boot_key``.
+    """
+    global _boot_key_migration_done
+    if _boot_key_migration_done:
+        return
+    _boot_key_migration_done = True
+    try:
+        migrate_boot_key_to_keystore()
+    except Exception:
+        pass
+
+
+@dataclass(slots=True)
+class OpenClawWalletRuntimeContext:
+    """Runtime-ready wallet context for a single OpenClaw user session."""
+
+    user_id: str
+    wallet_info: dict[str, str]
+    created_now: bool
+    backend: AgentWalletBackend
+    adapter: OpenClawWalletAdapter
+    plugin_bundle: dict[str, Any]
+
+    def issue_execute_approval(
+        self,
+        *,
+        tool_name: str,
+        confirmation_summary: dict[str, Any],
+        mainnet_confirmed: bool = False,
+        ttl_seconds: int | None = None,
+        issued_by: str = "host",
+    ) -> str:
+        """Issue a host approval token bound to an exact execute operation."""
+        return issue_approval_token(
+            tool_name=tool_name,
+            network=str(getattr(self.backend, "network", "mainnet")),
+            summary=confirmation_summary,
+            mainnet_confirmed=mainnet_confirmed,
+            ttl_seconds=ttl_seconds,
+            issued_by=issued_by,
+        )
+
+    def session_metadata(self) -> OpenClawWalletSessionMetadata:
+        """Return serializable metadata for host runtime/session storage."""
+        tool_names = [tool["name"] for tool in self.plugin_bundle["tools"]]
+        capabilities = self.backend.get_capabilities()
+        return OpenClawWalletSessionMetadata(
+            user_id=self.user_id,
+            chain=capabilities.chain,
+            network=str(getattr(self.backend, "network", "mainnet")),
+            backend=self.backend.name,
+            address=self.wallet_info["address"],
+            wallet_path=self.wallet_info["path"],
+            storage_format=self.wallet_info["storage_format"],
+            created_now=self.created_now,
+            sign_only=bool(getattr(self.backend, "sign_only", True)),
+            rpc_provider_mode=getattr(self.backend, "rpc_provider_mode", None),
+            rpc_provider=getattr(self.backend, "rpc_provider", None),
+            rpc_transport=getattr(self.backend, "rpc_transport", None),
+            swap_provider=getattr(self.backend, "swap_provider", None),
+            swap_transport=getattr(self.backend, "swap_transport", None),
+            tool_names=tool_names,
+        )
+
+    def serializable_bundle(self) -> dict[str, Any]:
+        """Return the plugin bundle without the invoke callable for JSON/session transport."""
+        return {
+            "manifest": self.plugin_bundle["manifest"],
+            "instructions": self.plugin_bundle["instructions"],
+            "tools": self.plugin_bundle["tools"],
+            "session": self.session_metadata().model_dump(),
+        }
+
+
+def onboard_openclaw_user_wallet(
+    user_id: str,
+    *,
+    backend: str | None = None,
+    sign_only: bool | None = None,
+    read_only: bool = False,
+    network: str | None = None,
+    rpc_url: str | None = None,
+    wdk_evm_service_url: str | None = None,
+    wdk_evm_wallet_id: str | None = None,
+    wdk_evm_account_index: int | None = None,
+) -> OpenClawWalletRuntimeContext:
+    """Provision and assemble a runtime-ready wallet context for one OpenClaw user."""
+    ensure_boot_key_migrated_once()
+    backend_name = str(backend or settings.agent_wallet_backend).strip().lower()
+    effective_sign_only = True if read_only else (
+        settings.agent_wallet_sign_only if sign_only is None else sign_only
+    )
+    if backend_name in {"wdk_evm_local", "wdk-evm-local", "evm_local", "evm-local"}:
+        service_url = str(wdk_evm_service_url or resolve_wdk_evm_service_url()).strip()
+        account_index = (
+            settings.wdk_evm_account_index
+            if wdk_evm_account_index is None
+            else int(wdk_evm_account_index)
+        )
+        effective_network = normalize_evm_network(network or settings.solana_network)
+        wallet_id = str(wdk_evm_wallet_id or settings.wdk_evm_wallet_id).strip()
+        if not service_url:
+            raise WalletBackendError("wdk_evm_service_url is required for backend=wdk_evm_local.")
+        binding = ensure_user_evm_wallet_ready(
+            user_id,
+            network=effective_network,
+            service_url=service_url,
+            wallet_id=wallet_id or None,
+            account_index=account_index,
+        )
+        wallet_id = str(binding.get("wallet_id") or wallet_id).strip()
+        if not wallet_id:
+            raise WalletBackendError(
+                "wdk_evm_wallet_id is required for backend=wdk_evm_local, or create a bound user EVM wallet first."
+            )
+
+        client = WdkEvmLocalClient(service_url)
+        wallet_meta = client.post_sync("/v1/evm/wallets/get", {"walletId": wallet_id})
+        resolved_address = str(binding.get("address") or "").strip()
+        backend = WdkEvmLocalWalletBackend(
+            service_url=service_url,
+            wallet_id=wallet_id,
+            network=effective_network,
+            account_index=account_index,
+            sign_only=effective_sign_only,
+            address=resolved_address or None,
+        )
+        wallet_info = {
+            "user_id": user_id,
+            "address": resolved_address,
+            "path": f"{service_url}#walletId={wallet_id}",
+            "storage_format": "local_vault",
+            "key_scope": "host-managed",
+            "wallet_id": wallet_id,
+            "label": str(wallet_meta.get("label") or (binding or {}).get("label") or "EVM Wallet"),
+        }
+        adapter = OpenClawWalletAdapter(backend, user_id=user_id)
+        plugin_bundle = build_openclaw_plugin_bundle(backend, user_id=user_id)
+        return OpenClawWalletRuntimeContext(
+            user_id=user_id,
+            wallet_info=wallet_info,
+            created_now=False,
+            backend=backend,
+            adapter=adapter,
+            plugin_bundle=plugin_bundle,
+        )
+
+    backend, wallet_info, created_now = create_openclaw_solana_backend(
+        user_id,
+        sign_only=effective_sign_only,
+        read_only=read_only,
+        network=network,
+        rpc_url=rpc_url,
+    )
+    adapter = OpenClawWalletAdapter(backend, user_id=user_id)
+    plugin_bundle = build_openclaw_plugin_bundle(backend, user_id=user_id)
+    return OpenClawWalletRuntimeContext(
+        user_id=user_id,
+        wallet_info=wallet_info,
+        created_now=created_now,
+        backend=backend,
+        adapter=adapter,
+        plugin_bundle=plugin_bundle,
+    )

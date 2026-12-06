@@ -1,0 +1,59 @@
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/geist-mono';
+
+:root {
+  --al-sans: "Instrument Sans Variable", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --al-mono: "Geist Mono Variable", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  font-family: var(--al-sans);
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* --- Shared tokens (additive; safe for existing pages) --- */
+  --al-bg: #ffffff;
+  --al-ink: #111213;
+  --al-ink-2: #373b40;
+  --al-muted: #5f6368;
+  --al-muted-2: #8b9097;
+  --al-faint: #c3c8ce;
+  --al-line: #e9ebee;
+  --al-line-strong: #d8dde3;
+  --al-surface: #f6f8fa;
+  --al-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
+  color: #111213;
+  /* Updated text color */
+  background-color: #ffffff;
+  /* Light grey background */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #ffffff;
+  /* Match the root */
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+code, pre, kbd, samp {
+  font-family: var(--al-mono);
+}

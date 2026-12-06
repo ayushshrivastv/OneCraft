@@ -1,0 +1,8 @@
+{
+  "name": "onecraft-hedera-treasury-guard",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@hiero-ledger/sdk": "2.91.0"
+  }
+}

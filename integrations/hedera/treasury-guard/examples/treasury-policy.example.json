@@ -1,0 +1,9 @@
+{
+  "network": "hedera:testnet",
+  "account_id": "0.0.REPLACE_WITH_TESTNET_ACCOUNT",
+  "reserve_tinybars": "1000000000",
+  "max_spend_units": "100000000",
+  "min_receive_tinybars": "110000000",
+  "max_fee_tinybars": "100000000",
+  "slippage_bps": 50
+}
