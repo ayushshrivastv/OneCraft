@@ -63,6 +63,20 @@ runtime back to its previous installed release, run
 `npx --yes @onecraft/wallet@latest rollback`.
 [Upgrade compatibility](agent-wallet/UPGRADE_COMPATIBILITY.md)
 
+### Choose the right npm package
+
+| Situation | Command |
+| --- | --- |
+| Set up OneCraft for the first time | `npx --yes @onecraft/wallet@latest install` |
+| Preview an upgrade from OneCraft or AgentLayer | `npx --yes @onecraft/wallet@latest update --yes --dry-run` |
+| Apply the upgrade to the active wallet runtime | `npx --yes @onecraft/wallet@latest update --yes` |
+| Check the active runtime version after upgrading | `npx --yes @onecraft/wallet@latest status` |
+
+Run the update under the same operating-system user and `OPENCLAW_HOME` as
+your current wallet. The local runtime uses that home to find its encrypted
+wallet files and the active release pointer. Keep recovery material offline
+and review the transaction details in your agent before approving a payment.
+
 ## Connect an agent
 
 ### Universal local MCP
