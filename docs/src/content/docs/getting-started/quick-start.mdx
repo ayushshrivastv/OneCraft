@@ -14,13 +14,23 @@ Most local setup can still be delegated to an agent or installer, but three thin
 
 ## Fastest install path
 
-The easiest current setup is still the bundled installer:
+Install Node.js 24, npm, and Python 3.10 or later with `venv` support. Then run the public npm installer in a desktop terminal.
 
 ```bash
-npx @onecraft/wallet install --yes
+npx --yes @onecraft/wallet@latest install
 ```
 
-That lays down the local runtime, Python backend, helper services, and host config scaffolding.
+The installer sets up a shared local runtime and configures supported hosts it detects. To choose a single host, add its selector to the install command. For example, `npx --yes @onecraft/wallet@latest install --hosts codex` configures Codex.
+
+| Host | Option |
+| --- | --- |
+| Codex | `--hosts codex` |
+| Cursor | `--hosts cursor` |
+| OpenClaw | `--hosts openclaw` |
+| Hermes | `--hosts hermes` |
+| Claude Code | `--hosts claude-code` |
+
+Restart the configured host once the installer finishes so it loads the wallet tools.
 
 ## Solana-first setup
 
