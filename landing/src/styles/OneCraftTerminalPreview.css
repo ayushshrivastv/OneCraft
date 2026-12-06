@@ -1,0 +1,119 @@
+.onecraft-terminal {
+  --terminal-accent: #b7c8ff;
+  --terminal-frame: #292e3a;
+  --terminal-surface: #1c202a;
+  --terminal-text: #f2f4fa;
+  --terminal-muted: #b4bdcf;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #3a404e;
+  border-radius: 0.9rem;
+  color: var(--terminal-text);
+  background: var(--terminal-surface);
+  box-shadow: 0 1.4rem 2.8rem -1.2rem rgb(22 25 38 / 65%);
+  text-align: left;
+}
+
+.onecraft-terminal--reserve {
+  --terminal-accent: #b5e2c8;
+}
+
+.onecraft-terminal--receipt {
+  --terminal-accent: #ddc8fb;
+}
+
+.onecraft-terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 2.15rem;
+  padding-inline: 0.75rem;
+  border-bottom: 1px solid #424959;
+  background: var(--terminal-frame);
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.onecraft-terminal__dots {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+}
+
+.onecraft-terminal__dots i {
+  display: block;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: #fc958d;
+}
+
+.onecraft-terminal__dots i:nth-child(2) {
+  background: #f5ca83;
+}
+
+.onecraft-terminal__dots i:nth-child(3) {
+  background: #a0d0a3;
+}
+
+.onecraft-terminal__title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.onecraft-terminal__label {
+  color: var(--terminal-muted);
+}
+
+.onecraft-terminal__body {
+  padding: 0.8rem 0.85rem 0.9rem;
+  font-family: var(--al-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.onecraft-terminal__command {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+}
+
+.onecraft-terminal__command span,
+.onecraft-terminal__status {
+  color: var(--terminal-accent);
+}
+
+.onecraft-terminal__command code {
+  min-width: 0;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+.onecraft-terminal__fields {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.9rem 0 0;
+}
+
+.onecraft-terminal__fields div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.6rem;
+}
+
+.onecraft-terminal__fields dt {
+  color: var(--terminal-muted);
+}
+
+.onecraft-terminal__fields dd {
+  margin: 0;
+}
+
+.onecraft-terminal__status {
+  margin: 0.7rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid #3a404e;
+}

@@ -1,0 +1,29 @@
+.app-icon {
+  display: block;
+  flex: none;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+
+.app-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--display-serif);
+  font-size: 1.375rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.site-brand .brand-icon {
+  width: 2.125rem;
+  border-radius: 0.5rem;
+}
