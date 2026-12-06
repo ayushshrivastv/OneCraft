@@ -6,7 +6,6 @@ const setupGuidePath = '/how-to-use#page-intro'
 
 const facts = [
   { label: 'Runtime', value: 'Local desktop' },
-  { label: 'Networks', value: 'Ethereum, Base' },
   { label: 'Install', value: 'npx' },
   { label: 'Release', value: 'Beta' },
 ]
@@ -69,6 +68,15 @@ export function OneCraftHome({ onInstallClick }) {
         <aside className="app-facts" aria-label="OneCraft details">
           <dl>
             {facts.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            <div>
+              <dt>Networks</dt>
+              <dd>
+                <ul className="app-facts__networks" role="list">
+                  <li>Ethereum</li>
+                  <li>Base</li>
+                </ul>
+              </dd>
+            </div>
           </dl>
         </aside>
 
