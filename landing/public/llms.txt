@@ -1,0 +1,22 @@
+# OneCraft Wallet
+
+> OneCraft is a Hedera treasury workspace for AI agents. Treasury Guard monitors HBAR reserves, prepares policy-limited SAUCE-to-HBAR swaps through SaucerSwap V1, and records the outcome for reconciliation.
+
+## When to use OneCraft
+
+Use Treasury Guard to decide whether a Hedera account can hold its current HBAR reserve or needs a top-up. The agent can inspect a quote, prepare an eligible trade, and report the result. The operator approves and signs in a personal terminal. Treasury Guard records a HashScan link and can publish an optional Hedera Consensus Service receipt after confirmation.
+
+- [Treasury Guard](https://onecraftwallet.vercel.app/wallet): HBAR reserve checks, SaucerSwap top-ups, and transaction reconciliation.
+- [Setup guide](https://onecraftwallet.vercel.app/how-to-use): Installation, account prerequisites, and the treasury workflow.
+- [Agent skill](https://onecraftwallet.vercel.app/skill.md): Commands and approval boundaries for agent hosts.
+
+## CLI and source
+
+- [Official npm CLI](https://www.npmjs.com/package/@onecraft/wallet): Run `npx --yes @onecraft/wallet@latest install` to install. Run `npx --yes @onecraft/wallet@latest hedera-treasury quote --spend-units 1000000` for a one-SAUCE quote.
+- [OneCraft on GitHub](https://github.com/ayushshrivastv/OneCraft): Source and the Treasury Guard operator guide.
+
+## Website API
+
+- [OpenAPI](https://onecraftwallet.vercel.app/openapi.json): Contract for website onboarding endpoints.
+- [API policy](https://onecraftwallet.vercel.app/api-policy.md): Version headers and deprecation signals.
+- [Sitemap](https://onecraftwallet.vercel.app/sitemap.xml): Public website pages.
