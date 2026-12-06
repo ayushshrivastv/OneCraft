@@ -147,6 +147,11 @@
   white-space: pre-wrap;
 }
 
+.install-modal-code:focus-visible {
+  outline: 2px solid #365ad1;
+  outline-offset: -2px;
+}
+
 .install-modal-code code {
   font: inherit;
 }
